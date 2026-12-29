@@ -46,6 +46,8 @@ export const skills = {
       "GitHub Actions", // GitHub: KarhutlaGemastik2026 CI
       "Docker", // CV
       "Streamlit", // CV
+      "FastAPI", // GitHub: ChatBotRAGMedical
+      "PostgreSQL", // GitHub: ChatBotRAGMedical
       "MySQL", // CV
       "pytest", // GitHub: KarhutlaGemastik2026 test suite
     ],

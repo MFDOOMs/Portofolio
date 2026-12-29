@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { chats, claimsOf } from "./chat.ts";
 import { readFireDay } from "./fire.ts";
 import { dominantColors } from "./palette.ts";
 import { scores, verdict } from "./vak.ts";
@@ -46,6 +47,24 @@ test("dominantColors orders by share, repeats, and handles flat images", () => {
     { hex: "#0000ff", share: 0.3 },
   ]);
   assert.deepEqual(dominantColors(paint([10, [0, 0, 0, 0]])), []);
+});
+
+test("every recorded claim opens a page that exists and quotes it", () => {
+  assert.ok(chats.some((chat) => chat.checks?.some((check) => !check.kept)));
+  for (const chat of chats) {
+    if (chat.type !== "answer") continue;
+    const claims = claimsOf(chat.text);
+    assert.deepEqual(
+      claims.map((claim) => claim.source),
+      chat.sources?.map((_, i) => i),
+    );
+    for (const source of chat.sources ?? []) {
+      assert.ok(read(`../public${source.image}`).byteLength > 0);
+      assert.ok(
+        chat.checks?.some((c) => c.kept && c.quote.trim() === source.quote),
+      );
+    }
+  }
 });
 
 test("verdict waits for every answer and refuses to force a tie", () => {

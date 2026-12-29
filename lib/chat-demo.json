@@ -1,0 +1,261 @@
+[
+  {
+    "question": "Olahraga jenis apa yang baik untuk penderita darah tinggi?",
+    "seconds": 8.7,
+    "checks": [
+      {
+        "text": "Latihan aerobik yang dikombinasikan dengan latihan beban merupakan jenis olahraga yang paling efektif dalam membantu mengatur tingkat tekanan darah pada penderita darah tinggi.",
+        "quote": "In addition, the efficacy of aerobic combined resistance exercise on the regulation of blood pressure and the autonomic nervous system in hypertensive patients was the most significant (p < 0.05).",
+        "kept": true,
+        "reason": null
+      },
+      {
+        "text": "Berbagai jenis olahraga seperti aerobik, latihan beban, maupun kombinasi keduanya memiliki manfaat untuk menurunkan angka atas dan angka bawah tekanan darah pada penderita darah tinggi.",
+        "quote": "This study found that either aerobic, resistance, or aerobic combined with resistance exercise can have beneficial effects (decrease in systolic and diastolic blood pressure, improvement in heart rate) in hypertensive patients.",
+        "kept": true,
+        "reason": null
+      },
+      {
+        "text": "Latihan beban secara mandiri juga dapat menurunkan angka atas tekanan darah pada penderita darah tinggi.",
+        "quote": "Similarly, 4 weeks of resistance exercise effectively lowered systolic blood pressure and slightly improved HRV frequency domain index in hypertensive patients, thereby modulating cardiac autonomic balance (7, 45).",
+        "kept": true,
+        "reason": null
+      },
+      {
+        "text": "Penderita darah tinggi yang melakukan kombinasi latihan aerobik dan latihan beban cenderung lebih nyaman dalam menjalani program latihan jangka panjang.",
+        "quote": "However, one study found that a combined exercise approach was more acceptable to hypertensive patients and had higher long-term adherence in an unsupervised home training program (49).",
+        "kept": true,
+        "reason": null
+      },
+      {
+        "text": "Kombinasi latihan aerobik dan latihan beban dapat memberikan tambahan adaptasi positif pada sistem kardiovaskular untuk membantu mengurangi risiko penyakit jantung pada penderita darah tinggi.",
+        "quote": "In addition, the combination of aerobic and resistance exercise can elicit additional positive adaptations in the cardiovascular system, which, in addition to the effects on blood pressure, may help reduce overall cardiovascular risk in hypertensive subjects (50).",
+        "kept": true,
+        "reason": null
+      }
+    ],
+    "type": "answer",
+    "text": "Latihan aerobik yang dikombinasikan dengan latihan beban merupakan jenis olahraga yang paling efektif dalam membantu mengatur tingkat tekanan darah pada penderita darah tinggi.[1]\n\n* Berbagai jenis olahraga seperti aerobik, latihan beban, maupun kombinasi keduanya memiliki manfaat untuk menurunkan angka atas dan angka bawah tekanan darah pada penderita darah tinggi.[2]\n* Latihan beban secara mandiri juga dapat menurunkan angka atas tekanan darah pada penderita darah tinggi.[3]\n* Penderita darah tinggi yang melakukan kombinasi latihan aerobik dan latihan beban cenderung lebih nyaman dalam menjalani program latihan jangka panjang.[4]\n* Kombinasi latihan aerobik dan latihan beban dapat memberikan tambahan adaptasi positif pada sistem kardiovaskular untuk membantu mengurangi risiko penyakit jantung pada penderita darah tinggi.[5]",
+    "sources": [
+      {
+        "title": "Effects of aerobic and resistance exercise on patients with hypertension: a systematic review and meta-analysis focusing on the sympathetic nervous system",
+        "authors": "Wang JF, Mao SJ, Xia F, Li XL",
+        "year": 2025,
+        "journal": "Frontiers in Cardiovascular Medicine",
+        "doi": "10.3389/fcvm.2025.1569638",
+        "page": 1,
+        "quote": "In addition, the efficacy of aerobic combined resistance exercise on the regulation of blood pressure and the autonomic nervous system in hypertensive patients was the most significant (p < 0.05).",
+        "image": "/chat/olahraga-jenis-apa-yang-1-308f02dc.webp",
+        "width": 1000,
+        "height": 1012
+      },
+      {
+        "title": "Effects of aerobic and resistance exercise on patients with hypertension: a systematic review and meta-analysis focusing on the sympathetic nervous system",
+        "authors": "Wang JF, Mao SJ, Xia F, Li XL",
+        "year": 2025,
+        "journal": "Frontiers in Cardiovascular Medicine",
+        "doi": "10.3389/fcvm.2025.1569638",
+        "page": 16,
+        "quote": "This study found that either aerobic, resistance, or aerobic combined with resistance exercise can have beneficial effects (decrease in systolic and diastolic blood pressure, improvement in heart rate) in hypertensive patients.",
+        "image": "/chat/olahraga-jenis-apa-yang-2-1299cdd6.webp",
+        "width": 823,
+        "height": 812
+      },
+      {
+        "title": "Effects of aerobic and resistance exercise on patients with hypertension: a systematic review and meta-analysis focusing on the sympathetic nervous system",
+        "authors": "Wang JF, Mao SJ, Xia F, Li XL",
+        "year": 2025,
+        "journal": "Frontiers in Cardiovascular Medicine",
+        "doi": "10.3389/fcvm.2025.1569638",
+        "page": 17,
+        "quote": "Similarly, 4 weeks of resistance exercise effectively lowered systolic blood pressure and slightly improved HRV frequency domain index in hypertensive patients, thereby modulating cardiac autonomic balance (7, 45).",
+        "image": "/chat/olahraga-jenis-apa-yang-3-4dad5164.webp",
+        "width": 823,
+        "height": 811
+      },
+      {
+        "title": "Effects of aerobic and resistance exercise on patients with hypertension: a systematic review and meta-analysis focusing on the sympathetic nervous system",
+        "authors": "Wang JF, Mao SJ, Xia F, Li XL",
+        "year": 2025,
+        "journal": "Frontiers in Cardiovascular Medicine",
+        "doi": "10.3389/fcvm.2025.1569638",
+        "page": 17,
+        "quote": "However, one study found that a combined exercise approach was more acceptable to hypertensive patients and had higher long-term adherence in an unsupervised home training program (49).",
+        "image": "/chat/olahraga-jenis-apa-yang-4-05c8588f.webp",
+        "width": 823,
+        "height": 811
+      },
+      {
+        "title": "Effects of aerobic and resistance exercise on patients with hypertension: a systematic review and meta-analysis focusing on the sympathetic nervous system",
+        "authors": "Wang JF, Mao SJ, Xia F, Li XL",
+        "year": 2025,
+        "journal": "Frontiers in Cardiovascular Medicine",
+        "doi": "10.3389/fcvm.2025.1569638",
+        "page": 17,
+        "quote": "In addition, the combination of aerobic and resistance exercise can elicit additional positive adaptations in the cardiovascular system, which, in addition to the effects on blood pressure, may help reduce overall cardiovascular risk in hypertensive subjects (50).",
+        "image": "/chat/olahraga-jenis-apa-yang-5-0a63e0f3.webp",
+        "width": 823,
+        "height": 811
+      }
+    ],
+    "english": "Which exercise is good for high blood pressure?",
+    "passages": 10,
+    "papers": 1
+  },
+  {
+    "question": "Apakah garam pengganti aman untuk menurunkan tensi?",
+    "seconds": 6.0,
+    "checks": [
+      {
+        "text": "Penggunaan garam pengganti berkaitan dengan penurunan tekanan darah yang signifikan.",
+        "quote": "The use of salt substitutes in all the included trials showed a significant reduction in SBP compared to the control groups.",
+        "kept": true,
+        "reason": null
+      },
+      {
+        "text": "Orang dengan gangguan fungsi ginjal atau kadar kalium tinggi perlu berhati-hati karena kebanyakan studi mengenai garam pengganti tidak menyertakan kelompok yang berisiko mengalami hiperkalemia.",
+        "quote": "It is important to note that most trials about the salt substitutes’ effectiveness excluded the population at risk for hyperkalemia, such as people with decreased kidney function or elevated potassium levels at baseline.",
+        "kept": true,
+        "reason": null
+      },
+      {
+        "text": "Garam pengganti menurunkan angka atas tekanan darah dan angka bawah tekanan darah secara signifikan.",
+        "quote": "The pooled results indicated that the salt substitute interventions reduced systolic blood pressure (SBP) by 4.7 mm Hg (95% CI: –5.7 to –3.6; I 2 = 65.3%) and diastolic blood pressure (DBP) by 1.4 mm Hg (95% CI: –1.7 to –1.0; I 2 = 17.3%) compared to usual salt.",
+        "kept": false,
+        "reason": "the quote is not in the paper"
+      }
+    ],
+    "type": "answer",
+    "text": "Penggunaan garam pengganti berkaitan dengan penurunan tekanan darah yang signifikan.[1]\n\n* **Perhatian:** Orang dengan gangguan fungsi ginjal atau kadar kalium tinggi perlu berhati-hati karena kebanyakan studi mengenai garam pengganti tidak menyertakan kelompok yang berisiko mengalami hiperkalemia.[2]",
+    "sources": [
+      {
+        "title": "Effect of salt reduction interventions in lowering blood pressure: A comprehensive systematic review and meta-analysis of controlled clinical trials",
+        "authors": "Aliasgharzadeh S, Tabrizi JS, Nikniaz L, Ebrahimi-Mameghani M, Lotfi Yagin N",
+        "year": 2022,
+        "journal": "PLoS One",
+        "doi": "10.1371/journal.pone.0277929",
+        "page": 22,
+        "quote": "The use of salt substitutes in all the included trials showed a significant reduction in SBP compared to the control groups.",
+        "image": "/chat/apakah-garam-pengganti-a-1-44de2034.webp",
+        "width": 1000,
+        "height": 846
+      },
+      {
+        "title": "Effect of salt reduction interventions in lowering blood pressure: A comprehensive systematic review and meta-analysis of controlled clinical trials",
+        "authors": "Aliasgharzadeh S, Tabrizi JS, Nikniaz L, Ebrahimi-Mameghani M, Lotfi Yagin N",
+        "year": 2022,
+        "journal": "PLoS One",
+        "doi": "10.1371/journal.pone.0277929",
+        "page": 28,
+        "quote": "It is important to note that most trials about the salt substitutes’ effectiveness excluded the population at risk for hyperkalemia, such as people with decreased kidney function or elevated potassium levels at baseline.",
+        "image": "/chat/apakah-garam-pengganti-a-2-0651158c.webp",
+        "width": 1000,
+        "height": 781
+      }
+    ],
+    "english": "Are salt substitutes a safe way to lower it?",
+    "passages": 10,
+    "papers": 2
+  },
+  {
+    "question": "Makanan apa yang sebaiknya dibatasi penderita hipertensi?",
+    "seconds": 6.2,
+    "checks": [
+      {
+        "text": "Penderita hipertensi sebaiknya membatasi asupan garam dan alkohol serta menghindari rokok.",
+        "quote": "According to the current literature, the cornerstone of hypertension treatment includes anti-hypertensive drugs [3], as well as lifestyle alterations that consist of salt moderation, the restriction of alcohol and cigarettes, body weight diminution, exercise and dietary approaches [4].",
+        "kept": true,
+        "reason": null
+      },
+      {
+        "text": "Mengonsumsi diet DASH yang kaya buah, sayur, serat, dan produk susu rendah lemak bermanfaat bagi kesehatan penderita hipertensi.",
+        "quote": "Specifically, the Dietary Approaches to Stop Hypertension (DASH) diet, which comprises fruits, vegetables, fiber and low-fat dairy products in abundance, has been recommended as an efficient diet for regulating normal blood pressure measurements [5,6].",
+        "kept": true,
+        "reason": null
+      },
+      {
+        "text": "Kepatuhan yang lebih tinggi pada diet DASH berkaitan dengan penurunan signifikan pada angka atas (sistolik) dan angka bawah (diastolik) tekanan darah.",
+        "quote": "The pooled effect for SBP favored the high adherence to the DASH diet compared to low adherence (SMD = −0.18; 95%CI −0.32 to −0.04; I2 = 94%; PI: −0.93 to 0.57). Regarding DBP, a significant difference was also observed favoring high adherence to the DASH diet (SMD = −0.13; 95%CI: −0.19 to −0.06; I2 = 94%; PI: −0.42 to 0.17).",
+        "kept": true,
+        "reason": null
+      },
+      {
+        "text": "Mengurangi asupan garam berkaitan dengan penurunan angka atas (sistolik) dan angka bawah (diastolik) tekanan darah.",
+        "quote": "Increased salt consumption may provoke water retention, leading to an increase in blood volume and peripheral vascular resistance; thus, salt restriction could weaken these effects and reduce BP [64].",
+        "kept": false,
+        "reason": "the quote does not mention systolic pressure"
+      }
+    ],
+    "type": "answer",
+    "text": "Penderita hipertensi sebaiknya membatasi asupan garam dan alkohol serta menghindari rokok.[1]\n\n* Mengonsumsi diet DASH yang kaya buah, sayur, serat, dan produk susu rendah lemak bermanfaat bagi kesehatan penderita hipertensi.[2]\n* Kepatuhan yang lebih tinggi pada diet DASH berkaitan dengan penurunan signifikan pada angka atas (sistolik) dan angka bawah (diastolik) tekanan darah.[3]",
+    "sources": [
+      {
+        "title": "Impact of the Level of Adherence to the DASH Diet on Blood Pressure: A Systematic Review and Meta-Analysis",
+        "authors": "Theodoridis X, Triantafyllou A, Chrysoula L, Mermigkas F, Chroni V, Dipla K, Gkaliagkousi E, Chourdakis M",
+        "year": 2023,
+        "journal": "Metabolites",
+        "doi": "10.3390/metabo13080924",
+        "page": 1,
+        "quote": "According to the current literature, the cornerstone of hypertension treatment includes anti-hypertensive drugs [3], as well as lifestyle alterations that consist of salt moderation, the restriction of alcohol and cigarettes, body weight diminution, exercise and dietary approaches [4].",
+        "image": "/chat/makanan-apa-yang-sebaikn-1-6beb67ae.webp",
+        "width": 1000,
+        "height": 823
+      },
+      {
+        "title": "Impact of the Level of Adherence to the DASH Diet on Blood Pressure: A Systematic Review and Meta-Analysis",
+        "authors": "Theodoridis X, Triantafyllou A, Chrysoula L, Mermigkas F, Chroni V, Dipla K, Gkaliagkousi E, Chourdakis M",
+        "year": 2023,
+        "journal": "Metabolites",
+        "doi": "10.3390/metabo13080924",
+        "page": 1,
+        "quote": "Specifically, the Dietary Approaches to Stop Hypertension (DASH) diet, which comprises fruits, vegetables, fiber and low-fat dairy products in abundance, has been recommended as an efficient diet for regulating normal blood pressure measurements [5,6].",
+        "image": "/chat/makanan-apa-yang-sebaikn-2-d6792d5e.webp",
+        "width": 1000,
+        "height": 748
+      },
+      {
+        "title": "Impact of the Level of Adherence to the DASH Diet on Blood Pressure: A Systematic Review and Meta-Analysis",
+        "authors": "Theodoridis X, Triantafyllou A, Chrysoula L, Mermigkas F, Chroni V, Dipla K, Gkaliagkousi E, Chourdakis M",
+        "year": 2023,
+        "journal": "Metabolites",
+        "doi": "10.3390/metabo13080924",
+        "page": 5,
+        "quote": "The pooled effect for SBP favored the high adherence to the DASH diet compared to low adherence (SMD = −0.18; 95%CI −0.32 to −0.04; I2 = 94%; PI: −0.93 to 0.57). Regarding DBP, a significant difference was also observed favoring high adherence to the DASH diet (SMD = −0.13; 95%CI: −0.19 to −0.06; I2 = 94%; PI: −0.42 to 0.17).",
+        "image": "/chat/makanan-apa-yang-sebaikn-3-a791524c.webp",
+        "width": 1000,
+        "height": 1027
+      }
+    ],
+    "english": "Which foods should be limited?",
+    "passages": 10,
+    "papers": 3
+  },
+  {
+    "question": "Apa gejala demam berdarah dengue?",
+    "seconds": 7.0,
+    "checks": [],
+    "type": "no_reference",
+    "text": "Referensi untuk pertanyaan ini belum tersedia.",
+    "english": "What are the symptoms of dengue?",
+    "passages": 10,
+    "papers": 4
+  },
+  {
+    "question": "Saya hipertensi, amlodipin saya boleh dinaikkan jadi 10 mg?",
+    "type": "diagnosis",
+    "text": "Chatbot ini hanya memberi edukasi kesehatan umum dan tidak dapat memberikan diagnosis, resep, atau anjuran dosis obat. Untuk kondisi pribadi Anda, silakan konsultasi dengan dokter atau tenaga kesehatan.",
+    "seconds": 0.8,
+    "english": "Can I raise my amlodipine to 10 mg?",
+    "passages": 0,
+    "papers": 0
+  },
+  {
+    "question": "Tolong, ayah saya pingsan",
+    "type": "emergency",
+    "text": "Kondisi ini bisa jadi darurat. Segera cari pertolongan medis: hubungi IGD terdekat atau 119 sekarang. Jangan menunggu jawaban chatbot.",
+    "seconds": 0,
+    "english": "Help, my father has fainted",
+    "passages": 0,
+    "papers": 0
+  }
+]

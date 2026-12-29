@@ -32,8 +32,8 @@ export type Project = {
   repos: readonly ProjectLink[];
   /** Live deployment. None of the projects is hosted yet. */
   demoUrl?: string;
-  /** Leads the section as the KarhutlaGuard spread. One project at most. */
-  featured?: boolean;
+  /** Set as a full-bleed black spread of its own instead of a row. */
+  spread?: boolean;
 };
 
 const github = "https://github.com/MFDOOMs";
@@ -51,6 +51,21 @@ export const karhutlaResults = {
     { label: "Ranking cells by last week’s hotspots", value: 0.112 },
   ],
 } as const;
+
+/**
+ * How many cited sentences the cited page supports, on the same 32 questions,
+ * judged by a larger model than the one that wrote them. From the results table
+ * in the repository's README.
+ */
+export const chatbotResults = [
+  {
+    label: "Rebuilt, with its own search",
+    cited: 50,
+    backed: 49,
+    current: true,
+  },
+  { label: "The first version, on Gemini File Search", cited: 55, backed: 43 },
+] as { label: string; cited: number; backed: number; current?: boolean }[];
 
 /** In the order they appear on the page. */
 export const projects: readonly Project[] = [
@@ -77,7 +92,7 @@ export const projects: readonly Project[] = [
       "GitHub Actions",
     ],
     repos: [{ label: "GitHub", href: `${github}/KarhutlaGemastik2026` }],
-    featured: true,
+    spread: true,
   },
   {
     slug: "learning-style-report",
@@ -99,6 +114,34 @@ export const projects: readonly Project[] = [
       { label: "FastAPI version", href: `${github}/Tugas-UAS-AI-kelompok-API` },
       { label: "Laravel prototype", href: `${github}/Tugas-UAS-AI-kelompok` },
     ],
+  },
+  {
+    slug: "medical-rag-chatbot",
+    title: "Medical RAG Chatbot",
+    category: "Machine learning",
+    context: "Internship prototype",
+    year: 2026,
+    summary:
+      "Answers health questions in Indonesian from approved medical papers only. Every sentence carries a quote, a second pass checks the sentence against that quote, and a click opens the paper page with the quote marked.",
+    role: "I built the backend, the search and answer pipeline, and this demo interface. Teammates did the requirements and UX.",
+    highlights: [
+      "Hybrid search in PostgreSQL: Gemini embeddings and full-text ranking, merged, over 6 open-access papers on hypertension.",
+      "Emergencies are caught by phrase matching before any AI call, and questions about personal diagnosis or doses are turned down.",
+      "Chats are encrypted with AES-256-GCM, phone numbers, emails and national ID numbers are masked before they reach the AI, and a paper needs a second admin’s approval.",
+    ],
+    caveat:
+      "It knows six papers, all on hypertension, and no clinician has reviewed its answers. The check is another AI call: it cuts most wrong claims, but some still go further than their quote. On the free Gemini tier an answer took up to 48 seconds. It is not deployed.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQL",
+      "Docker",
+      "Gemini API",
+      "pytest",
+    ],
+    repos: [{ label: "GitHub", href: `${github}/ChatBotRAGMedical` }],
+    spread: true,
   },
   {
     slug: "dominant-color-picker",

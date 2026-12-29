@@ -1,9 +1,10 @@
+import { ChatSpread } from "@/components/projects/ChatSpread";
 import { KarhutlaSpread } from "@/components/projects/KarhutlaSpread";
 import { LearningStyleQuiz } from "@/components/projects/LearningStyleQuiz";
 import { PalettePicker } from "@/components/projects/PalettePicker";
 import { ProjectRow } from "@/components/projects/ProjectRow";
 import { Container } from "@/components/ui/Container";
-import { projects } from "@/lib/projects";
+import { projects, type Project } from "@/lib/projects";
 
 /** Working pieces of the projects, by slug. A project without one still lists. */
 const demos: Record<string, React.ReactNode> = {
@@ -11,12 +12,16 @@ const demos: Record<string, React.ReactNode> = {
   "dominant-color-picker": <PalettePicker />,
 };
 
-const featured = projects.filter((project) => project.featured);
-const others = projects.filter((project) => !project.featured);
+const spreads: Record<string, React.ComponentType<{ project: Project }>> = {
+  karhutlaguard: KarhutlaSpread,
+  "medical-rag-chatbot": ChatSpread,
+};
+
+const rows = projects.filter((project) => !project.spread);
 
 /**
- * Projects: the featured one as a full-bleed spread, then the rest as rows that
- * alternate sides, each beside something the visitor can use.
+ * Projects in order. The two largest are full-bleed black spreads; the rest are
+ * rows between them that alternate sides, each beside something to use.
  */
 export function Projects() {
   return (
@@ -30,21 +35,21 @@ export function Projects() {
         </h2>
       </Container>
 
-      {featured.map((project) => (
-        <KarhutlaSpread key={project.slug} project={project} />
-      ))}
-
-      <Container className="py-section grid gap-28">
-        {others.map((project, i) => (
-          <ProjectRow
-            key={project.slug}
-            project={project}
-            mirrored={i % 2 === 1}
-          >
-            {demos[project.slug]}
-          </ProjectRow>
-        ))}
-      </Container>
+      {projects.map((project) => {
+        const Spread = project.spread ? spreads[project.slug] : undefined;
+        return Spread ? (
+          <Spread key={project.slug} project={project} />
+        ) : (
+          <Container key={project.slug} className="py-section">
+            <ProjectRow
+              project={project}
+              mirrored={rows.indexOf(project) % 2 === 1}
+            >
+              {demos[project.slug]}
+            </ProjectRow>
+          </Container>
+        );
+      })}
     </section>
   );
 }

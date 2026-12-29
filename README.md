@@ -20,6 +20,8 @@ and organizations, and that is kept accurate rather than exhaustive.
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ![The KarhutlaGuard spread on black: the model's 100 flagged cells on a map of Indonesia, with a play button and a day slider](docs/screenshots/projects-light.png) | ![The leadership strip in dark mode: three frames, each starting higher than the last, for staff, mentor, and head](docs/screenshots/leadership-dark.png) |
 
+![The medical chatbot spread on black: recorded questions on the left, the answer claim by claim in the middle, and the cited paper page with the quote marked on the right](docs/screenshots/chatbot-light.png)
+
 <img src="docs/screenshots/mobile-light.png" alt="The home page on a 390px-wide phone: the map above the stacked name and the caption box" width="300" />
 
 Screenshots are captured from the production build.
@@ -49,7 +51,7 @@ focus and a tap do the same.
 
 Entries come from Tristan's CV, plus a few verified from his public GitHub
 repositories: LightGBM, DuckDB, pytest, and GitHub Actions from
-`KarhutlaGemastik2026`, and HTML and CSS from his frontend role on the
+`KarhutlaGemastik2026`, FastAPI and PostgreSQL from `ChatBotRAGMedical`, and HTML and CSS from his frontend role on the
 `Tugas-UAS-AI-kelompok-API` group project. Each entry's source is noted inline
 in `lib/skills.ts`.
 
@@ -67,11 +69,24 @@ of itself instead:
 - **AI-Based Learning Style Report** has six of its fifteen statements, scored
   live. The demo picks the highest average; the real app runs a Random Forest,
   and the page says that too.
+- **Medical RAG Chatbot** is the second black spread. It replays six real runs of
+  the chatbot: three answers with the cited paper page behind every claim, a
+  question its papers don't cover, a dose question it turns down, and an
+  emergency. Claims the checks cut are shown with the reason. The page says the
+  runs are recorded and that no clinician has reviewed them.
 - **Dominant Color Picker** runs K-Means in the browser on any image the visitor
   chooses. The image never leaves the device.
 
 A new project without a demo renders as text at full width, so adding one is
 still a data change only.
+
+### Chatbot recordings
+
+`lib/chat-demo.json` and `public/chat/` hold the recorded runs. To record again,
+run `python -m scripts.record_demo <dir>` in the `ChatBotRAGMedical` repository,
+which spends Gemini quota, then `python scripts/build-chat-demo.py <dir>` here.
+Read every answer before publishing it. The page images are from open-access
+papers under CC BY, credited under each one.
 
 ### Map data
 
