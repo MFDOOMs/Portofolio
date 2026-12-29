@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { Panel } from "@/components/ui/Panel";
-import { Section } from "@/components/ui/Section";
+import { HalftoneEdge } from "@/components/ui/HalftoneEdge";
 import { newTab } from "@/lib/links";
 import { site } from "@/lib/site";
 
@@ -14,8 +14,8 @@ const linkedinHandle = new URL(site.linkedinUrl).pathname
   .at(-1);
 
 /**
- * Contact: the email address at display size, because it is what a visitor
- * scrolls to the bottom of the page to find, with the other channels beside it.
+ * Contact: the closing page, inked edge to edge, with the email address as
+ * large as the screen allows, because it is what a visitor scrolls down for.
  *
  * The address is plain, selectable text rather than a link, so it can be
  * copied by hand; sending and copying each have their own button. Only
@@ -23,21 +23,37 @@ const linkedinHandle = new URL(site.linkedinUrl).pathname
  * deliberately left off the public page.
  */
 export function Contact() {
+  const channels = [
+    { label: "CV", text: "View on Google Drive", href: site.cvUrl },
+    { label: "LinkedIn", text: linkedinHandle, href: site.linkedinUrl },
+    {
+      label: "GitHub",
+      text: `@${site.githubUsername}`,
+      href: site.githubUrl,
+    },
+    { label: "Based in", text: `${site.location}, WIB (UTC+7)` },
+  ];
+
   return (
-    <Section id="contact" title="Contact">
-      <div className="gap-gutter grid lg:grid-cols-3">
-        <Panel className="shadow-hard lg:col-span-2">
-          <p className="max-w-[62ch] text-lg">
-            Email me directly, or find me on LinkedIn and GitHub.
-          </p>
+    <section id="contact" aria-labelledby="contact-heading">
+      <HalftoneEdge />
+      <div className="inked pt-10 pb-16">
+        <Container>
+          <h2
+            id="contact-heading"
+            className="font-display ink-in text-5xl uppercase"
+          >
+            Contact
+          </h2>
+
           {/* <wbr> makes the @ the preferred break on narrow screens; wrapping
               anywhere stays as the fallback for widths too small for either
               half. */}
-          <p className="font-display mt-4 text-3xl [overflow-wrap:anywhere] sm:text-4xl">
+          <p className="font-display text-fire mt-10 text-[clamp(2.5rem,12.5vw,6rem)] leading-none [overflow-wrap:anywhere] lg:text-[min(8vw,8rem)]">
             {emailLocalPart}
             <wbr />@{emailDomain}
           </p>
-          <div className="mt-panel flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink href={`mailto:${site.email}`}>Send an email</ButtonLink>
             <CopyButton
               value={site.email}
@@ -45,73 +61,32 @@ export function Contact() {
               copiedMessage="Email address copied to the clipboard."
             />
           </div>
-        </Panel>
 
-        <Panel className="lg:self-start">
-          <h3 className="font-display border-ink mb-4 border-b-2 pb-2 text-xl">
-            Elsewhere
-          </h3>
-          <dl className="divide-ink divide-y-2">
-            <div className="pb-3">
-              <dt className="text-brass-deep text-xs font-semibold uppercase">
-                CV
-              </dt>
-              <dd className="mt-1">
-                <a
-                  href={site.cvUrl}
-                  className="decoration-brass inline-block py-1 underline decoration-2 underline-offset-4"
-                  {...newTab}
-                >
-                  View on Google Drive
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </dd>
-            </div>
-            <div className="py-3">
-              <dt className="text-brass-deep text-xs font-semibold uppercase">
-                LinkedIn
-              </dt>
-              <dd className="mt-1">
-                <a
-                  href={site.linkedinUrl}
-                  className="decoration-brass inline-block py-1 [overflow-wrap:anywhere] underline decoration-2 underline-offset-4"
-                  {...newTab}
-                >
-                  {linkedinHandle}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </dd>
-            </div>
-            <div className="py-3">
-              <dt className="text-brass-deep text-xs font-semibold uppercase">
-                GitHub
-              </dt>
-              <dd className="mt-1">
-                <a
-                  href={site.githubUrl}
-                  className="decoration-brass inline-block py-1 underline decoration-2 underline-offset-4"
-                  {...newTab}
-                >
-                  @{site.githubUsername}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </dd>
-            </div>
-            <div className="py-3">
-              <dt className="text-brass-deep text-xs font-semibold uppercase">
-                Based in
-              </dt>
-              <dd className="mt-1">{site.location}</dd>
-            </div>
-            <div className="pt-3">
-              <dt className="text-brass-deep text-xs font-semibold uppercase">
-                Time zone
-              </dt>
-              <dd className="mt-1">WIB (UTC+7)</dd>
-            </div>
+          <dl className="mt-20 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {channels.map(({ label, text, href }) => (
+              <div key={label} className="border-ink border-t-4 pt-3">
+                <dt className="text-fire-deep text-sm font-semibold">
+                  {label}
+                </dt>
+                <dd className="mt-1">
+                  {href ? (
+                    <a
+                      href={href}
+                      className="decoration-fire hover:text-fire-deep inline-block py-1 [overflow-wrap:anywhere] underline decoration-2 underline-offset-4 transition"
+                      {...newTab}
+                    >
+                      {text}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    text
+                  )}
+                </dd>
+              </div>
+            ))}
           </dl>
-        </Panel>
+        </Container>
       </div>
-    </Section>
+    </section>
   );
 }

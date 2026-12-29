@@ -7,10 +7,9 @@ type SectionProps = React.ComponentProps<"section"> & {
 };
 
 /**
- * Vertical rhythm for a page section, plus the heading treatment.
- *
- * The heading sits directly on the stock with a rule beneath it — no eyebrow
- * label above it, and no panel around it, so panels stay reserved for content.
+ * Vertical rhythm for a page section, plus the heading treatment: poster size,
+ * directly on the stock, with no eyebrow label above it and no panel around
+ * it. Each section lays out its own body, so no two look alike.
  */
 export function Section({
   id,
@@ -32,7 +31,7 @@ export function Section({
         {title ? (
           <h2
             id={headingId}
-            className="font-display mb-gutter border-ink border-b-2 pb-3 text-3xl"
+            className="font-display ink-in mb-10 text-5xl uppercase"
           >
             {title}
           </h2>

@@ -2,12 +2,12 @@ import { cn } from "@/lib/cn";
 
 const variants = {
   /** Primary action — one per view. */
-  solid: "border-2 border-ink bg-ink text-paper shadow-hard-sm",
+  solid: "border-2 border-ink bg-fire-deep text-paper shadow-hard-sm",
   /** Secondary action — same weight of border, no fill. */
   outline: "border-2 border-ink bg-transparent text-ink shadow-hard-sm",
   /** Tertiary — reads as text, keeps a real hit area. */
   quiet:
-    "border-2 border-transparent text-ink underline decoration-2 underline-offset-4 hover:decoration-brass",
+    "border-2 border-transparent text-ink underline decoration-2 underline-offset-4 hover:decoration-fire",
 } as const;
 
 const sizes = {

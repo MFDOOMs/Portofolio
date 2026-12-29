@@ -14,13 +14,13 @@ and organizations, and that is kept accurate rather than exhaustive.
 
 ### Preview
 
-![The home page on desktop in light mode: the sticky header, the "Informatics Engineering student" label, Tristan's name at poster size over halftone dots, and the GitHub and projects buttons](docs/screenshots/desktop-light.png)
+![The home page on desktop in light mode: Tristan's name in huge stacked lettering over a halftone map of Indonesia with the cells that burned most in red, beside a caption box with the GitHub and CV buttons](docs/screenshots/desktop-light.png)
 
-| Projects, light mode                                                                                                                                                          | Leadership, dark mode                                                                                                                                         |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![The featured KarhutlaGuard project card, with its summary, highlights, the inked "What it can't do" panel, tech tags, and GitHub link](docs/screenshots/projects-light.png) | ![The leadership section in dark mode: the current Head of Cadre Department role beside the "At HIMATIF" context panel](docs/screenshots/leadership-dark.png) |
+| KarhutlaGuard                                                                                                                                                       | Leadership, dark mode                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![The KarhutlaGuard spread on black: the model's 100 flagged cells on a map of Indonesia, with a play button and a day slider](docs/screenshots/projects-light.png) | ![The leadership strip in dark mode: three frames, each starting higher than the last, for staff, mentor, and head](docs/screenshots/leadership-dark.png) |
 
-<img src="docs/screenshots/mobile-light.png" alt="The home page on a 390px-wide phone: the name on one line beside the Menu button, above the hero" width="300" />
+<img src="docs/screenshots/mobile-light.png" alt="The home page on a 390px-wide phone: the map above the stacked name and the caption box" width="300" />
 
 Screenshots are captured from the production build.
 
@@ -41,26 +41,48 @@ biographical details are invented.
 
 ## Skills
 
-The skills section groups technical skills by what they are for — languages,
-machine learning and data, tools, and foundations — with no proficiency bars or
-ratings. Entries come from Tristan's CV, plus a few verified from his public
-GitHub repositories: LightGBM, DuckDB, pytest, and GitHub Actions from
+The skills section is a wall of type grouped by purpose, with no proficiency
+bars or ratings. Solid words were used in a project on the page and hollow ones
+were not, worked out from each project's `tech` list. Pointing at a skill marks
+the projects that used it, and pointing at a project marks its skills; keyboard
+focus and a tap do the same.
+
+Entries come from Tristan's CV, plus a few verified from his public GitHub
+repositories: LightGBM, DuckDB, pytest, and GitHub Actions from
 `KarhutlaGemastik2026`, and HTML and CSS from his frontend role on the
 `Tugas-UAS-AI-kelompok-API` group project. Each entry's source is noted inline
 in `lib/skills.ts`.
 
 ## Projects
 
-The projects section leads with one featured project at full width, then lists
-the rest in an unequal two-column grid. Every card is rendered by the same
-`ProjectCard` component from data in `lib/projects.ts`, so adding a project is a
-data change only.
+Content lives in `lib/projects.ts`. It comes from the READMEs of Tristan's
+public repositories, and every figure appears in its linked repository. Team
+projects state his part, taken from the team section of the project's own
+README. None of the projects is deployed yet, so each one shows a working piece
+of itself instead:
 
-Project content comes from the READMEs of Tristan's public repositories, and
-every figure on a card appears in its linked repository. Team projects state
-his part, taken from the team section of the project's own README. Each card
-carries a category, its repository links, and a live demo link when one exists
-— none of the projects is deployed yet.
+- **KarhutlaGuard** leads as a full-bleed spread. Its map plays the model's 100
+  highest-ranked cells for every day of the 2025 test year and marks the ones
+  where fire did escalate. It opens on the model's best day and says so.
+- **AI-Based Learning Style Report** has six of its fifteen statements, scored
+  live. The demo picks the highest average; the real app runs a Random Forest,
+  and the page says that too.
+- **Dominant Color Picker** runs K-Means in the browser on any image the visitor
+  chooses. The image never leaves the device.
+
+A new project without a demo renders as text at full width, so adding one is
+still a data change only.
+
+### Map data
+
+`scripts/build-fire-map.py` turns the model's 2025 test predictions into
+`public/indonesia.svg`, `public/karhutla-2025.bin`, and `lib/fire-peak.json`,
+and stops if the data no longer reproduces the 14,838 cells and the 36% the page
+quotes. The predictions file is not in this repository. The outputs are
+committed, so the script only runs again when the predictions change.
+
+The 14,838 cells cover all of Indonesia. The KarhutlaGuard repository's own
+documents still describe the area as Sumatra and Kalimantan.
 
 Not shown yet: the face-spoof detection model from the Find IT competition,
 which has no public repository, and the `KelompokSorting` C++ coursework, which
@@ -68,10 +90,11 @@ is left to the GitHub section.
 
 ## Leadership
 
-The leadership section lists Tristan's roles at HIMATIF, the Informatics
-Engineering Student Association at Universitas Padjadjaran, newest first, with
-the current role at full width. A side panel gives the organization, the
-orientation program the roles center on, and the soft skills listed on his CV.
+The leadership section shows Tristan's roles at HIMATIF, the Informatics
+Engineering Student Association at Universitas Padjadjaran, as a three-frame
+strip that climbs from staff to mentor to head. The figures count the real
+people in each role, with him in red. The organization, the orientation program,
+and the soft skills from his CV sit below it.
 
 Content comes from his CV, and role bullets keep its wording. Where the CV and
 the original project specification differ, the CV is used: the department has
@@ -81,8 +104,8 @@ Season (CBS), and no attendance figure is claimed, since none is documented.
 ## GitHub
 
 The GitHub section lists every public, non-fork repository on
-`github.com/MFDOOMs`, read from the GitHub REST API, beside a panel with the
-account's age, its most-used languages, and a profile link. Star and follower
+`github.com/MFDOOMs` as one line of an index, read from the GitHub REST API,
+under the account's age and a profile link. Star and follower
 counts are left out on purpose.
 
 The request runs in a Server Component, never in the browser. Responses are
@@ -107,9 +130,9 @@ Every state is handled:
 
 ## Contact
 
-The contact section closes the page with Tristan's email address at display
-size, a button to send an email and one to copy the address, and a side panel
-with his CV, LinkedIn and GitHub profiles, location, and time zone.
+The contact section closes the page in black with Tristan's email address as
+large as the screen allows, a button to send an email and one to copy the
+address, and his CV, LinkedIn and GitHub profiles, location, and time zone.
 
 Only channels he has provided are listed, and he chose to show his email
 address publicly. The page itself doesn't show his phone number. The CV, linked
@@ -146,8 +169,6 @@ What the audit found, and what changed:
 - **Contact** — the email address could break at any character on narrow
   screens and now breaks before the `@`; the LinkedIn and GitHub links, 17px
   tall, now have a larger hit area.
-- **Side panels** — the asides in Leadership and GitHub are labelled by their
-  headings.
 
 Verified after the changes, at every width in both color schemes: no axe
 violations and no horizontal overflow. The page has one `h1` and no skipped
@@ -155,9 +176,10 @@ heading levels. Every stop in the tab order shows a focus outline and scrolls
 clear of the sticky header, the skip link moves focus to the main content, and
 `prefers-reduced-motion` turns smooth scrolling off.
 
-Automated contrast checking can't measure the hero, whose halftone dots sit
-behind the text; that text is ink on page stock, far above 4.5:1 in both
-schemes. The site has no images.
+The redesign was checked the same way at 320, 375, 768, 1024, and 1440px:
+no axe violations and no horizontal overflow. Automated contrast checking can't
+measure lettering that sits over the map; the name is ink with a border of page
+stock around it, far above 4.5:1 in both schemes.
 
 ## SEO & Performance
 
@@ -172,7 +194,7 @@ color scheme, and telephone detection is off so iOS doesn't turn figures like
 
 **Generated files**, all prerendered at build:
 
-- `opengraph-image.tsx` — a 1200×630 link preview drawn as a comic panel, set in
+- `opengraph-image.tsx` — a 1200×630 link preview with the hero's name over its map, set in
   Anton and Archivo fetched from Google Fonts at build time. If that fetch
   fails, the image falls back to a built-in font instead of failing the build.
 - `icon.svg` — a "T" monogram that inverts in dark mode, replacing the stock
@@ -183,25 +205,20 @@ color scheme, and telephone detection is off so iOS doesn't turn figures like
   with `<` escaped as the Next.js JSON-LD guide recommends.
 
 **Headings** were already correct: one `h1` and no skipped levels. **Images:**
-the page uses none; the only raster images are the generated preview and
-touch icon.
+the map and the color picker's sample are SVG; the only raster images are the
+generated preview and touch icon.
 
-**Performance.** The page is prerendered and refreshed at most hourly, fonts are
-self-hosted through `next/font` and preloaded, and only the mobile menu and the
-copy button ship client-side JavaScript. Lighthouse scores it 97 for
-performance on mobile and 100 on desktop, and 100 for accessibility, best
-practices, and SEO on both.
-
-Measured against the Phase 10 build over alternating runs, the new metadata
-adds about 1.3 KB of compressed HTML (14.0 → 15.4 KB with `next start`'s gzip).
-That crosses the first TCP congestion window, which Lighthouse's simulated
-slow-4G mobile run shows as roughly 150 ms more to first paint. Under applied
-throttling the difference was within run-to-run noise, and Vercel serves Brotli,
-which compresses smaller than gzip. The remaining Lighthouse suggestions, about
-55 KB of unused and 13 KB of legacy JavaScript, are in the Next.js and React
-runtime chunks rather than this project's code.
+**Performance.** The page is prerendered and refreshed at most hourly, and fonts
+are self-hosted through `next/font` and preloaded. The map is one 67 KB SVG
+(19 KB gzipped) that every section reuses, and the 110 KB with the other days of
+the year is fetched only when a visitor uses the slider or the play button.
+After the redesign, Lighthouse on mobile, run against a local production build,
+scores 99 for performance and 100 for accessibility, best practices, and SEO.
 
 ## Quality Checks
+
+This section records the final pass on the first version, before the redesign.
+The redesign was checked separately; see the two sections above.
 
 The final pass audited functionality, code quality, performance,
 accessibility, and the build, and fixed what it found.
@@ -283,13 +300,12 @@ content.
 - Skip-to-content link as the first focusable element on the page
 - Hero section introducing Tristan's identity, with GitHub, CV, and project
   links
-- About section pairing a prose introduction with an at-a-glance detail panel
-- Skills section grouping technical skills by purpose, without proficiency
-  ratings
-- Project showcase with a featured project, reusable cards, categories, stated
-  team roles, and repository links
-- Leadership section tracing Tristan's HIMATIF roles, with the shared context
-  and soft skills in a side panel
+- About section pairing a large prose introduction with a ledger of facts
+- Skills wall that links each skill to the projects that used it, without
+  proficiency ratings
+- Project showcase with a featured spread, stated team roles, and repository
+  links
+- Leadership strip that climbs through Tristan's HIMATIF roles
 - GitHub section listing public repositories from the GitHub API, fetched on
   the server with hourly revalidation and loading, failure, and empty states
 - Contact section with the email address, send and copy actions, and links to
@@ -298,6 +314,9 @@ content.
   and Twitter tags, a generated link-preview image, and theme colors
 - Custom favicon and Apple touch icon, `robots.txt`, `sitemap.xml`, and
   schema.org Person structured data
+- Halftone map of Indonesia drawn from KarhutlaGuard's data, with a playable year
+  of the model's predictions
+- Working in-page demos of the learning style questionnaire and the color picker
 - Styled 404 page inside the site layout, with navigation that still works
 
 The order they were built in is recorded in
@@ -307,8 +326,9 @@ The order they were built in is recorded in
 
 The visual direction is a printed comic page: true black ink on yellowed pulp
 stock, content divided into bordered panels separated by gutters, halftone dots
-as the only texture. Square corners throughout, hard unblurred shadows, no
-gradients.
+as the only texture, and one spot color, fire red. Square corners throughout,
+hard unblurred shadows, no gradients. Black spreads fade in and out through a
+halftone edge.
 
 All tokens are declared in the Tailwind `@theme` block in `app/globals.css`.
 
@@ -317,16 +337,20 @@ All tokens are declared in the Tailwind `@theme` block in `app/globals.css`.
 Tokens are named by role rather than hue, so dark mode reassigns five variables
 and every utility built on them follows.
 
-| Token        | Light     | Dark      | Use                                        |
-| ------------ | --------- | --------- | ------------------------------------------ |
-| `ink`        | `#000000` | `#ece3cf` | Text, borders, halftone dots               |
-| `paper`      | `#e9e0cc` | `#12100e` | Page stock                                 |
-| `plate`      | `#f4eddb` | `#1c1916` | Raised panel fill                          |
-| `brass`      | `#8a6a2c` | `#c79a4e` | Accents, borders, large text (3.8:1 light) |
-| `brass-deep` | `#6f5522` | `#d8ab5e` | Accents at body size (5.3:1 light)         |
+| Token       | Light     | Dark      | Use                                             |
+| ----------- | --------- | --------- | ----------------------------------------------- |
+| `ink`       | `#000000` | `#ece3cf` | Text, borders, halftone dots                    |
+| `paper`     | `#e9e0cc` | `#12100e` | Page stock                                      |
+| `plate`     | `#f4eddb` | `#1c1916` | Raised panel fill                               |
+| `fire`      | `#d13a1e` | `#ff5533` | Graphics and large text (3.7:1 light)           |
+| `fire-deep` | `#a82713` | `#ff7355` | Accents at body size, button fill (5.4:1 light) |
+| `night`     | `#000000` | `#000000` | Ground of the inked spreads                     |
 
-`brass` clears the 3:1 threshold for large text and UI borders but not the 4.5:1
-body-text threshold; use `brass-deep` for accent text at body size.
+`fire` clears the 3:1 threshold for large text and graphics but not the 4.5:1
+body-text threshold in light mode; use `fire-deep` for accent text at body size.
+
+The `inked` utility reassigns the same tokens for a black spread, so components
+inside it need no variants.
 
 ### Typography
 
@@ -347,9 +371,9 @@ sizes, where display steps are fluid via `clamp()`.
 | `text-lg`   | 1.25rem                        | Emphasised body      |
 | `text-xl`   | 1.5625rem                      | Lead paragraphs      |
 | `text-2xl`  | 2rem                           | Panel headings       |
-| `text-3xl`  | 2.625rem                       | Section headings     |
+| `text-3xl`  | 2.625rem                       | Spare step           |
 | `text-4xl`  | `clamp(2.75rem, 6vw, 4.25rem)` | Page-level statement |
-| `text-5xl`  | `clamp(3.25rem, 11vw, 7.5rem)` | Name, once per page  |
+| `text-5xl`  | `clamp(3.25rem, 11vw, 8.5rem)` | Section headings     |
 
 Reading measure is capped near 62 characters.
 
@@ -357,12 +381,12 @@ Reading measure is capped near 62 characters.
 
 Semantic names layered over the default 4px scale:
 
-| Token     | Value                        | Use                                                |
-| --------- | ---------------------------- | -------------------------------------------------- |
-| `gutter`  | 1.25rem                      | Gap between panels, and page margin                |
-| `panel`   | 1.75rem                      | Panel inner padding                                |
-| `section` | `clamp(2.5rem, 6vw, 4.5rem)` | Vertical rhythm between sections                   |
-| `header`  | 3.5rem                       | Sticky header height, and the anchor scroll offset |
+| Token     | Value                     | Use                                                |
+| --------- | ------------------------- | -------------------------------------------------- |
+| `gutter`  | 1.25rem                   | Gap between panels, and page margin                |
+| `panel`   | 1.75rem                   | Panel inner padding                                |
+| `section` | `clamp(4rem, 10vw, 8rem)` | Vertical rhythm between sections                   |
+| `header`  | 3.5rem                    | Sticky header height, and the anchor scroll offset |
 
 `gutter` doubles as the page margin so panels align with the page edge.
 
@@ -381,21 +405,30 @@ project targets:
 
 ### Primitives
 
-| Component    | Purpose                                                         |
-| ------------ | --------------------------------------------------------------- |
-| `Container`  | Page-width constraint; padding matches the panel gutter         |
-| `Panel`      | Comic panel — `plate`, `paper`, or `ink` tone; optional padding |
-| `Section`    | Vertical rhythm plus the section heading and its rule           |
-| `Button`     | `<button>` in `solid`, `outline`, or `quiet` variant            |
-| `ButtonLink` | `<a>` styled as a control, for navigation and external links    |
-| `TagList`    | Wrapping row of bordered labels, for skills and project tech    |
-| `CopyButton` | Copies a value to the clipboard and announces whether it worked |
+| Component      | Purpose                                                         |
+| -------------- | --------------------------------------------------------------- |
+| `Container`    | Page-width constraint; padding matches the panel gutter         |
+| `Panel`        | Comic panel — `plate`, `paper`, or `ink` tone; optional padding |
+| `Section`      | Vertical rhythm plus the section heading and its rule           |
+| `Button`       | `<button>` in `solid`, `outline`, or `quiet` variant            |
+| `ButtonLink`   | `<a>` styled as a control, for navigation and external links    |
+| `TagList`      | Wrapping row of bordered labels, for skills and project tech    |
+| `CopyButton`   | Copies a value to the clipboard and announces whether it worked |
+| `HalftoneEdge` | Dots that close into black, the seam around an inked spread     |
+| `IndonesiaMap` | One printing plate, `ink` or `fire`, of the dot map             |
 
-Two custom utilities, `halftone` and `halftone-coarse`, apply the dot field.
+Custom utilities: `halftone` and `halftone-coarse` apply the dot field,
+`lettering` cuts text out of the art behind it, `hollow` draws outlined letters,
+and `inked` makes a black spread.
 
 ### Animation
 
-Motion answers a person's action and is never decoration. Controls model a
+Motion is printing. In the hero the black plate wipes on from the left and the
+red plate lands last; headings and the leadership frames ink on the same way as
+they scroll into view, using CSS scroll-driven animations. Browsers without
+those, and visitors who ask for reduced motion, get the finished page at once.
+
+Controls model a
 physical press: at rest they cast a 3px printed shadow, hover lifts them 2px off
 the page and deepens the shadow to 5px, and pressing pushes them flat into the
 shadow's place. The default transition is 120ms. `prefers-reduced-motion:
@@ -439,8 +472,13 @@ container, sized from the same `--spacing-header` token the header uses.
 │   ├── robots.ts         # robots.txt, pointing at the sitemap
 │   └── sitemap.ts        # sitemap.xml for the single page
 ├── components/
-│   ├── projects/         # Project showcase building blocks
-│   │   └── ProjectCard.tsx # One project: story, evidence, stack, links
+│   ├── projects/         # Project showcase and its demos
+│   │   ├── FireMap.tsx   # A year of model output on the map (Client Component)
+│   │   ├── KarhutlaSpread.tsx # The featured project, full bleed
+│   │   ├── LearningStyleQuiz.tsx # Questionnaire demo (Client Component)
+│   │   ├── PalettePicker.tsx # Color picker demo (Client Component)
+│   │   ├── ProjectRow.tsx # Any other project, beside its demo
+│   │   └── ProjectText.tsx # Title, highlights, and links they share
 │   ├── sections/         # Page sections, in page order
 │   │   ├── About.tsx     # Prose introduction and the detail panel
 │   │   ├── Contact.tsx   # Email, send and copy actions, other channels
@@ -448,6 +486,7 @@ container, sized from the same `--spacing-header` token the header uses.
 │   │   ├── Hero.tsx      # Name, role, and the primary calls to action
 │   │   ├── Leadership.tsx # HIMATIF roles and the context they share
 │   │   ├── Projects.tsx  # Featured project, then the rest
+│   │   ├── SkillWall.tsx # Skills linked to projects (Client Component)
 │   │   └── Skills.tsx    # Technical skills, grouped by purpose
 │   ├── site/             # Page shell
 │   │   ├── MobileNav.tsx # Section menu below `lg` (Client Component)
@@ -456,6 +495,8 @@ container, sized from the same `--spacing-header` token the header uses.
 │       ├── Button.tsx    # Button and ButtonLink
 │       ├── Container.tsx # Page-width constraint
 │       ├── CopyButton.tsx # Copy to clipboard with an announced result (Client Component)
+│       ├── HalftoneEdge.tsx # Halftone seam around a black spread
+│       ├── IndonesiaMap.tsx # Dot map, one plate at a time
 │       ├── Panel.tsx     # Comic panel
 │       ├── Section.tsx   # Section rhythm and heading
 │       └── TagList.tsx   # Row of bordered labels
@@ -464,15 +505,23 @@ container, sized from the same `--spacing-header` token the header uses.
 ├── lib/                  # Framework-agnostic helpers and shared data
 │   ├── about.ts          # About-section prose and reference details
 │   ├── cn.ts             # Class name joiner
+│   ├── demos.test.ts    # Checks for the map data and both demos
+│   ├── fire.ts          # Reads a day of the packed map data
+│   ├── fire-peak.json   # The day the map opens on, generated
 │   ├── github.ts         # Server-side GitHub API client, cached hourly
 │   ├── google-font.ts    # TrueType Google Fonts for generated images
 │   ├── leadership.ts     # Roles, organization context, and soft skills
 │   ├── links.ts          # Shared attributes for links that open a new tab
 │   ├── nav.ts            # Section list shared by the header and the menu
+│   ├── palette.ts       # K-Means for the color picker
 │   ├── projects.ts       # Project content, each figure from its repository
 │   ├── site.ts           # Site identity: name, GitHub, email, LinkedIn, location
 │   ├── site-url.ts       # Absolute site origin, from SITE_URL or Vercel
-│   └── skills.ts         # Skill groups, each entry with its source
+│   ├── skills.ts         # Skill groups, each entry with its source
+│   └── vak.ts           # Questionnaire statements and scoring
+├── public/               # Dot map, packed map data, and the picker's sample
+├── scripts/
+│   └── build-fire-map.py # Generates the map files from the predictions
 ├── eslint.config.mjs     # ESLint flat config
 ├── next.config.ts        # Next.js configuration
 ├── postcss.config.mjs    # PostCSS pipeline (Tailwind CSS)
@@ -484,8 +533,8 @@ container, sized from the same `--spacing-header` token the header uses.
 ```
 
 Each page section lives in `components/sections/`, and its anchor is listed in
-`lib/nav.ts`. There is no `public/` folder in the repository: the icons and the
-link-preview image are generated from files in `app/`.
+`lib/nav.ts`. The icons and the link-preview image are
+generated from files in `app/`.
 
 ## Getting Started
 
@@ -500,16 +549,17 @@ The development server runs at [http://localhost:3000](http://localhost:3000).
 
 ### Available Scripts
 
-| Command                | Description                                   |
-| ---------------------- | --------------------------------------------- |
-| `npm run dev`          | Start the development server                  |
-| `npm run build`        | Create a production build                     |
-| `npm run start`        | Serve the production build locally            |
-| `npm run lint`         | Run ESLint                                    |
-| `npm run lint:fix`     | Run ESLint and apply fixable corrections      |
-| `npm run typecheck`    | Type-check the project without emitting files |
-| `npm run format`       | Format the project with Prettier              |
-| `npm run format:check` | Verify formatting without writing changes     |
+| Command                | Description                                        |
+| ---------------------- | -------------------------------------------------- |
+| `npm run dev`          | Start the development server                       |
+| `npm run build`        | Create a production build                          |
+| `npm run start`        | Serve the production build locally                 |
+| `npm run lint`         | Run ESLint                                         |
+| `npm run lint:fix`     | Run ESLint and apply fixable corrections           |
+| `npm run typecheck`    | Type-check the project without emitting files      |
+| `npm test`             | Check the map data and demo logic (Node.js 22.18+) |
+| `npm run format`       | Format the project with Prettier                   |
+| `npm run format:check` | Verify formatting without writing changes          |
 
 ## Environment Variables
 
@@ -587,3 +637,4 @@ npm run start
 - [x] Phase 11 — SEO & performance
 - [x] Phase 12 — Final testing
 - [x] Phase 13 — Vercel deployment preparation
+- [x] Redesign, December 2026

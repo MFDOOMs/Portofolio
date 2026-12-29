@@ -32,11 +32,25 @@ export type Project = {
   repos: readonly ProjectLink[];
   /** Live deployment. None of the projects is hosted yet. */
   demoUrl?: string;
-  /** Leads the section at full width. One project at most. */
+  /** Leads the section as the KarhutlaGuard spread. One project at most. */
   featured?: boolean;
 };
 
 const github = "https://github.com/MFDOOMs";
+
+/** KarhutlaGuard's headline results on the held-out 2025 test year. */
+export const karhutlaResults = {
+  recall: {
+    value: "36%",
+    label:
+      "of the 2025 test year’s escalation events are caught by checking the top 100 cells a day.",
+  },
+  precision: [
+    { label: "KarhutlaGuard", value: 0.174 },
+    { label: "Logistic regression", value: 0.147 },
+    { label: "Ranking cells by last week’s hotspots", value: 0.112 },
+  ],
+} as const;
 
 /** In the order they appear on the page. */
 export const projects: readonly Project[] = [
@@ -47,10 +61,8 @@ export const projects: readonly Project[] = [
     context: "Gemastik 2026 competition",
     year: 2026,
     summary:
-      "Next-day fire-escalation risk for forest and peatland in Sumatra and Kalimantan, ranked so a field team knows which 100 of 14,838 grid cells to check tomorrow. Built on seven years of NASA FIRMS satellite hotspots and Copernicus ERA5-Land weather: 38.9 million cell-days.",
+      "Next-day fire-escalation risk for forest and peatland across Indonesia, ranked so a field team knows which 100 of 14,838 grid cells to check tomorrow. Built on seven years of NASA FIRMS satellite hotspots and Copernicus ERA5-Land weather: 38.9 million cell-days.",
     highlights: [
-      "Checking the top 100 cells a day catches 36% of escalation events in the held-out 2025 test year.",
-      "Measured against honest baselines: average precision 0.174, against 0.147 for logistic regression and 0.112 for ranking cells by last week’s hotspots.",
       "Audited the earlier pipeline and fixed four defects, including duplicated month-end rows and a published PR-AUC of 0.467 that recomputes to 0.034.",
       "Reproducible end to end: 32 tests, CI that runs the whole pipeline on a committed sample, and byte-identical models between runs.",
     ],

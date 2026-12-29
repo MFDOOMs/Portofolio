@@ -1,7 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Panel } from "@/components/ui/Panel";
 import { Section } from "@/components/ui/Section";
-import { TagList } from "@/components/ui/TagList";
 import { getGitHubData, type GitHubProfile, type Repo } from "@/lib/github";
 import { newTab } from "@/lib/links";
 import { site } from "@/lib/site";
@@ -20,7 +19,8 @@ const longMonth = new Intl.DateTimeFormat("en-US", {
 });
 
 /**
- * GitHub: every public repository, read from the GitHub API on the server.
+ * GitHub: every public repository as one line of an index, read from the
+ * GitHub API on the server.
  *
  * Stars and follower counts are left out on purpose. They measure audience,
  * not work, and the section is here to show the work.
@@ -59,133 +59,79 @@ async function GitHubContent() {
   }
 
   return (
-    <div className="gap-gutter grid lg:grid-cols-3">
+    <>
       <span id="github-new-tab" hidden>
         Opens in a new tab
       </span>
-      <ul className="gap-gutter grid sm:grid-cols-2 lg:col-span-2">
+      <ProfileLine profile={data.profile} repos={data.repos} />
+      <ul className="border-ink mt-8 border-t-4">
         {data.repos.map((repo) => (
           <li key={repo.name}>
-            <RepoCard repo={repo} />
+            <RepoRow repo={repo} />
           </li>
         ))}
       </ul>
-
-      <aside aria-labelledby="github-profile-heading" className="lg:self-start">
-        <ProfilePanel profile={data.profile} repos={data.repos} />
-      </aside>
-    </div>
+    </>
   );
 }
 
-function RepoCard({ repo }: { repo: Repo }) {
+/** One line of the index. The whole row is the link's hit area. */
+function RepoRow({ repo }: { repo: Repo }) {
   return (
-    <Panel className="flex h-full flex-col">
+    <article className="border-ink hover:bg-ink hover:text-paper relative grid gap-x-8 gap-y-1 border-b-2 py-4 transition hover:px-4 sm:grid-cols-[1fr_auto] lg:grid-cols-[5fr_6fr_10rem_6rem] lg:items-baseline">
       {/* Repository names are long unbroken strings; let them wrap anywhere. */}
       {/* The new-tab notice is a description, not part of the link text, so
           the heading reads as just the repository name in a screen reader's
           list of headings. */}
-      <h3 className="font-display text-xl [overflow-wrap:anywhere]">
+      <h3 className="font-display text-2xl [overflow-wrap:anywhere]">
         <a
           href={repo.url}
           aria-describedby="github-new-tab"
-          className="decoration-brass decoration-2 underline-offset-4 hover:underline"
+          className="after:absolute after:inset-0"
           {...newTab}
         >
           {repo.name}
         </a>
       </h3>
-
-      {repo.description ? <p className="mt-2">{repo.description}</p> : null}
-
-      <p className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-sm">
-        {repo.language ? (
-          <span className="font-semibold">{repo.language}</span>
-        ) : null}
-        <span>
-          Updated{" "}
-          <time dateTime={repo.pushedAt}>
-            {shortMonth.format(new Date(repo.pushedAt))}
-          </time>
-        </span>
+      <p className="max-sm:empty:hidden sm:order-last sm:col-span-2 lg:order-none lg:col-span-1">
+        {repo.description}
       </p>
-    </Panel>
+      <p className="font-semibold max-sm:empty:hidden sm:max-lg:hidden">
+        {repo.language}
+      </p>
+      <p className="text-sm">
+        <span className="sr-only">Updated </span>
+        <time dateTime={repo.pushedAt}>
+          {shortMonth.format(new Date(repo.pushedAt))}
+        </time>
+      </p>
+    </article>
   );
 }
 
-/** Languages across the repositories, most used first. */
-function languagesByUse(repos: readonly Repo[]) {
-  const counts = new Map<string, number>();
-  for (const repo of repos) {
-    if (repo.language) {
-      counts.set(repo.language, (counts.get(repo.language) ?? 0) + 1);
-    }
-  }
-  return [...counts]
-    .sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b))
-    .map(([language]) => language);
-}
-
-function ProfilePanel({
+function ProfileLine({
   profile,
   repos,
 }: {
   profile: GitHubProfile;
   repos: readonly Repo[];
 }) {
-  const languages = languagesByUse(repos);
-
   return (
-    <Panel>
-      <h3
-        id="github-profile-heading"
-        className="font-display border-ink mb-4 border-b-2 pb-2 text-xl"
-      >
-        @{profile.login}
-      </h3>
-      <dl className="divide-ink divide-y-2">
-        <div className="pb-3">
-          <dt className="text-brass-deep text-xs font-semibold uppercase">
-            Public repositories
-          </dt>
-          <dd className="mt-1">{repos.length}</dd>
-        </div>
-        <div className="pt-3">
-          <dt className="text-brass-deep text-xs font-semibold uppercase">
-            On GitHub since
-          </dt>
-          <dd className="mt-1">
-            <time dateTime={profile.createdAt}>
-              {longMonth.format(new Date(profile.createdAt))}
-            </time>
-          </dd>
-        </div>
-      </dl>
-
-      {languages.length > 0 ? (
-        <>
-          <h4 className="text-brass-deep mt-6 mb-2 text-xs font-semibold uppercase">
-            Languages
-          </h4>
-          <TagList items={languages} />
-        </>
-      ) : null}
-
-      <ButtonLink
-        href={profile.url}
-        variant="outline"
-        size="sm"
-        className="mt-6"
-        {...newTab}
-      >
+    <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4">
+      <p className="max-w-[62ch] text-xl">
+        {repos.length} public{" "}
+        {repos.length === 1 ? "repository" : "repositories"} as @{profile.login}
+        , on GitHub since{" "}
+        <time dateTime={profile.createdAt}>
+          {longMonth.format(new Date(profile.createdAt))}
+        </time>
+        . Read live from the GitHub API.
+      </p>
+      <ButtonLink href={profile.url} variant="outline" {...newTab}>
         View profile
         <span className="sr-only"> on GitHub (opens in a new tab)</span>
       </ButtonLink>
-
-      <p className="mt-4 text-xs">
-        Read from the GitHub API and refreshed at most once an hour.
-      </p>
-    </Panel>
+    </div>
   );
 }
 

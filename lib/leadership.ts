@@ -17,6 +17,8 @@ export type Role = {
   /** ISO year-month; absent while the role is ongoing. */
   end?: string;
   bullets: readonly string[];
+  /** People to draw beside him, and whether he stands in front of them. */
+  crowd: { others: number; leads: boolean };
 };
 
 export const leadership = {
@@ -25,7 +27,7 @@ export const leadership = {
   program:
     "Character Building Season (CBS), the orientation program for all incoming Informatics Engineering students",
 
-  /** Newest first, the order they appear on the page. */
+  /** Newest first; the page shows them in reverse, as a climb. */
   roles: [
     {
       slug: "head-of-cadre",
@@ -37,10 +39,11 @@ export const leadership = {
         "Define the program concept, learning objectives, and timeline, delegating ownership across five staff members and coordinating with other departments to keep delivery on schedule.",
         "Coach the team using experience gained as both staff member and mentor in the previous cycle, carrying what worked in 2025 into the 2026 program.",
       ],
+      crowd: { others: 5, leads: true },
     },
     {
       slug: "cbs-mentor",
-      title: "Mentor — Character Building Season",
+      title: "Mentor, Character Building Season",
       org: "HIMATIF",
       start: "2025-08",
       end: "2025-10",
@@ -49,6 +52,7 @@ export const leadership = {
         "Ran regular check-ins on coursework and campus adjustment, connecting mentees to the resources, communities, and senior students they needed.",
         "Reported group progress and recurring obstacles to the committee, informing adjustments made while the program was still running.",
       ],
+      crowd: { others: 8, leads: true },
     },
     {
       slug: "cadre-staff",
@@ -60,6 +64,7 @@ export const leadership = {
         "Collaborated within a nine-person team to concept and prepare the orientation program for new Informatics Engineering students.",
         "Contributed to session design and material preparation, and supported execution across the full program cycle.",
       ],
+      crowd: { others: 8, leads: false },
     },
   ] satisfies readonly Role[],
 

@@ -10,7 +10,7 @@ export function Container({
 }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("px-gutter mx-auto w-full max-w-6xl", className)}
+      className={cn("px-gutter mx-auto w-full max-w-[84rem]", className)}
       {...props}
     />
   );

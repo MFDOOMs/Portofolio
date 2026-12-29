@@ -37,7 +37,7 @@ export function SiteHeader() {
           <Link
             href="/#top"
             prefetch={false}
-            className="font-display hover:text-brass-deep text-lg whitespace-nowrap transition sm:text-xl"
+            className="font-display hover:text-fire-deep text-lg whitespace-nowrap transition sm:text-xl"
           >
             {site.name}
           </Link>

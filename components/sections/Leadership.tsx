@@ -1,6 +1,5 @@
 import { Panel } from "@/components/ui/Panel";
 import { Section } from "@/components/ui/Section";
-import { TagList } from "@/components/ui/TagList";
 import { cn } from "@/lib/cn";
 import { leadership, type Role } from "@/lib/leadership";
 
@@ -11,99 +10,73 @@ const shortMonth = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   timeZone: "UTC",
 });
-const longMonth = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
 
 function toDate(isoMonth: string) {
   const [year, month] = isoMonth.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1));
 }
 
-// ISO year-months sort as plain strings, so the smallest is the earliest.
-const firstStart = leadership.roles
-  .map((role) => role.start)
-  .reduce((earliest, start) => (start < earliest ? start : earliest));
+/** Oldest first: the strip reads left to right and climbs as it goes. */
+const climb = [...leadership.roles].reverse();
+const steps = ["lg:mt-56", "lg:mt-28", "lg:mt-0"];
 
 /**
- * Leadership: roles newest first, the current one across the full width so
- * the progression from staff to mentor to head reads from the layout. The
- * side panel carries the context every role shares, so no card repeats it.
+ * Leadership as a three-frame strip, each frame starting higher than the last:
+ * staff, mentor, head. The figures count the real people in each role, with
+ * Tristan in red.
  */
 export function Leadership() {
   return (
     <Section id="leadership" title="Leadership">
-      <div className="gap-gutter grid lg:grid-cols-3">
-        <ol className="gap-gutter grid md:grid-cols-2 lg:col-span-2">
-          {leadership.roles.map((role) => (
-            <li key={role.slug} className={cn(!role.end && "md:col-span-2")}>
-              <RoleCard role={role} />
-            </li>
-          ))}
-        </ol>
+      <ol className="gap-gutter grid lg:grid-cols-[3fr_3fr_4fr]">
+        {climb.map((role, i) => (
+          <li key={role.slug} className={steps[i]}>
+            <RoleFrame role={role} />
+          </li>
+        ))}
+      </ol>
 
-        <aside
-          aria-labelledby="leadership-context-heading"
-          className="lg:self-start"
-        >
-          <Panel>
-            <h3
-              id="leadership-context-heading"
-              className="font-display border-ink mb-4 border-b-2 pb-2 text-xl"
-            >
-              At HIMATIF
-            </h3>
-            <dl className="divide-ink divide-y-2">
-              <div className="pb-3">
-                <dt className="text-brass-deep text-xs font-semibold uppercase">
-                  Organization
-                </dt>
-                <dd className="mt-1">{leadership.organization}</dd>
-              </div>
-              <div className="py-3">
-                <dt className="text-brass-deep text-xs font-semibold uppercase">
-                  Program
-                </dt>
-                <dd className="mt-1">{leadership.program}</dd>
-              </div>
-              <div className="pt-3">
-                <dt className="text-brass-deep text-xs font-semibold uppercase">
-                  Involved since
-                </dt>
-                <dd className="mt-1">
-                  <time dateTime={firstStart}>
-                    {longMonth.format(toDate(firstStart))}
-                  </time>
-                </dd>
-              </div>
-            </dl>
-
-            <h3 className="text-brass-deep mt-6 mb-2 text-xs font-semibold uppercase">
-              Soft skills
-            </h3>
-            <TagList items={leadership.softSkills} />
-          </Panel>
-        </aside>
-      </div>
+      <dl className="mt-14 grid gap-x-10 gap-y-8 lg:grid-cols-3">
+        {[
+          { label: "Organization", value: leadership.organization },
+          { label: "Program", value: leadership.program },
+          {
+            label: "Soft skills",
+            value: leadership.softSkills.join(", "),
+          },
+        ].map(({ label, value }) => (
+          <div key={label} className="border-ink border-t-4 pt-3">
+            <dt className="text-fire-deep text-sm font-semibold">{label}</dt>
+            <dd className="mt-1">{value}</dd>
+          </div>
+        ))}
+      </dl>
     </Section>
   );
 }
 
-function RoleCard({ role }: { role: Role }) {
+function RoleFrame({ role }: { role: Role }) {
   const current = !role.end;
   const headingId = `role-${role.slug}`;
 
   return (
-    <Panel className={cn("h-full", current && "shadow-hard")}>
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-        {current ? (
-          <span className="bg-ink text-paper px-2 py-0.5 text-xs font-semibold uppercase">
-            Current
-          </span>
-        ) : null}
-        <span>
+    <Panel
+      padded={false}
+      className={cn("ink-in flex h-full flex-col", current && "shadow-hard")}
+    >
+      <Crowd {...role.crowd} tall={current} />
+
+      <div className="p-panel">
+        <h3
+          id={headingId}
+          className={cn(
+            "font-display uppercase",
+            current ? "text-4xl" : "text-2xl",
+          )}
+        >
+          {role.title}
+        </h3>
+        <p className="mt-2 font-semibold">
           <time dateTime={role.start}>
             {shortMonth.format(toDate(role.start))}
           </time>
@@ -115,25 +88,58 @@ function RoleCard({ role }: { role: Role }) {
           ) : (
             "Present"
           )}
-          {` · ${role.org}`}
-        </span>
-      </p>
+          {`, ${role.org}`}
+        </p>
 
-      <h3
-        id={headingId}
-        className={cn("font-display mt-4", current ? "text-4xl" : "text-2xl")}
-      >
-        {role.title}
-      </h3>
-
-      <ul
-        aria-labelledby={headingId}
-        className="marker:text-brass mt-4 grid max-w-[62ch] list-[square] gap-2 pl-5"
-      >
-        {role.bullets.map((bullet) => (
-          <li key={bullet}>{bullet}</li>
-        ))}
-      </ul>
+        <ul
+          aria-labelledby={headingId}
+          className="marker:text-fire mt-4 grid max-w-[62ch] list-[square] gap-2 pl-5"
+        >
+          {role.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
+      </div>
     </Panel>
+  );
+}
+
+/** Decorative: every count it draws is stated in the role's bullets. */
+function Crowd({
+  others,
+  leads,
+  tall,
+}: Role["crowd"] & {
+  tall: boolean;
+}) {
+  const before = Math.ceil(others / 2);
+  const crowd = Array.from({ length: others + 1 }, (_, i) => i === before);
+
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "halftone-coarse border-ink flex items-end justify-center gap-1 overflow-hidden border-b-2 px-4 pt-6",
+        tall ? "h-64" : "h-40",
+      )}
+    >
+      {crowd.map((him, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 24 60"
+          preserveAspectRatio="xMidYMax meet"
+          className={cn(
+            "w-0",
+            him ? "text-fire" : "text-ink",
+            him && leads ? "h-full flex-[2]" : "h-3/5 flex-1",
+          )}
+        >
+          <path
+            d="M12 1a7 7 0 1 1 0 14a7 7 0 1 1 0-14ZM1 19H23V60H1Z"
+            fill="currentColor"
+          />
+        </svg>
+      ))}
+    </div>
   );
 }

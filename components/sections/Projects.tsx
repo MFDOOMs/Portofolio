@@ -1,31 +1,50 @@
-import { ProjectCard } from "@/components/projects/ProjectCard";
-import { Section } from "@/components/ui/Section";
+import { KarhutlaSpread } from "@/components/projects/KarhutlaSpread";
+import { LearningStyleQuiz } from "@/components/projects/LearningStyleQuiz";
+import { PalettePicker } from "@/components/projects/PalettePicker";
+import { ProjectRow } from "@/components/projects/ProjectRow";
+import { Container } from "@/components/ui/Container";
 import { projects } from "@/lib/projects";
+
+/** Working pieces of the projects, by slug. A project without one still lists. */
+const demos: Record<string, React.ReactNode> = {
+  "learning-style-report": <LearningStyleQuiz />,
+  "dominant-color-picker": <PalettePicker />,
+};
 
 const featured = projects.filter((project) => project.featured);
 const others = projects.filter((project) => !project.featured);
 
 /**
- * Projects: the featured project across the full width, then the rest in an
- * unequal two-column grid, so importance reads from size before any text.
- *
- * The grid's columns alternate wide and narrow on their own, so adding a
- * project to `lib/projects.ts` needs no layout change here.
+ * Projects: the featured one as a full-bleed spread, then the rest as rows that
+ * alternate sides, each beside something the visitor can use.
  */
 export function Projects() {
   return (
-    <Section id="projects" title="Projects">
-      <div className="gap-gutter grid">
-        {featured.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
+    <section id="projects" aria-labelledby="projects-heading">
+      <Container className="pt-section pb-10">
+        <h2
+          id="projects-heading"
+          className="font-display ink-in text-5xl uppercase"
+        >
+          Projects
+        </h2>
+      </Container>
 
-        <div className="gap-gutter grid lg:grid-cols-[3fr_2fr]">
-          {others.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </div>
-    </Section>
+      {featured.map((project) => (
+        <KarhutlaSpread key={project.slug} project={project} />
+      ))}
+
+      <Container className="py-section grid gap-28">
+        {others.map((project, i) => (
+          <ProjectRow
+            key={project.slug}
+            project={project}
+            mirrored={i % 2 === 1}
+          >
+            {demos[project.slug]}
+          </ProjectRow>
+        ))}
+      </Container>
+    </section>
   );
 }
