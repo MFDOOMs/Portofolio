@@ -53,7 +53,6 @@ export function ChatSpread({ project }: { project: Project }) {
               </dl>
               <p className="mt-6 max-w-[54ch] text-sm">
                 Same 32 questions, judged by a larger AI model, not by a person.
-                The checks were tightened after this run.
               </p>
             </div>
 

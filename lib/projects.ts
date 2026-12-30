@@ -60,8 +60,8 @@ export const karhutlaResults = {
 export const chatbotResults = [
   {
     label: "Rebuilt, with its own search",
-    cited: 50,
-    backed: 49,
+    cited: 55,
+    backed: 54,
     current: true,
   },
   { label: "The first version, on Gemini File Search", cited: 55, backed: 43 },
@@ -130,7 +130,7 @@ export const projects: readonly Project[] = [
       "Chats are encrypted with AES-256-GCM, phone numbers, emails and national ID numbers are masked before they reach the AI, and a paper needs a second admin’s approval.",
     ],
     caveat:
-      "It knows six papers, all on hypertension, and no clinician has reviewed its answers. The check is another AI call: it cuts most wrong claims, but some still go further than their quote. On the free Gemini tier an answer took up to 48 seconds. It is not deployed.",
+      "It knows six papers, all on hypertension, and no clinician has reviewed its answers. The check is another AI call: it cuts most wrong claims, but some still go further than their quote, and it can’t tell when an answer leaves something out. Its test answer on smoking didn’t say that the same paper found less hypertension among men who smoke. On the free Gemini tier an answer took up to 48 seconds. It is not deployed.",
     tech: [
       "Python",
       "FastAPI",
