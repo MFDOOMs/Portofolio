@@ -119,7 +119,7 @@ export const projects: readonly Project[] = [
     slug: "medical-rag-chatbot",
     title: "Medical RAG Chatbot",
     category: "Machine learning",
-    context: "Internship prototype",
+    context: "Personal project, started during my internship",
     year: 2026,
     summary:
       "Answers health questions in Indonesian from approved medical papers only. Every sentence carries a quote, a second pass checks the sentence against that quote, and a click opens the paper page with the quote marked.",
